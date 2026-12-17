@@ -321,6 +321,13 @@ Erlang:
     extensions:
       - fs
       - fsx
+Fennel:
+  category: programming
+  color: "#FFF3D7"
+  nerd-font-glyph: "\U0000e6af"
+  matchers:
+    extensions:
+      - fnl
 fish:  # NOTE: fish is always lowercase in their documentation
   category: programming
   color: "#4AAE47"
@@ -510,6 +517,12 @@ INI:
       - ".editorconfig"
       - ".flake8"
       - ".isort.cfg"
+Janet:
+  category: programming
+  color: "#0886A5"
+  matchers:
+    extensions:
+      - janet
 Java:
   category: programming
   color: "#5283A2"
@@ -1009,6 +1022,13 @@ TypeSpec:
   matchers:
     extensions:
       - tsp
+Typst:
+  category: markup
+  color: "#239DAD"
+  nerd-font-glyph: "\U0000f37f"
+  matchers:
+    extensions:
+      - typ
 Vala:
   category: programming
   color: "#7239B3"
