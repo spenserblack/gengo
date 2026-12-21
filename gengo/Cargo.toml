@@ -13,7 +13,7 @@ keywords.workspace = true
 exclude = ["README.md"]
 
 [features]
-default = ["directory", "git", "max-performance-safe"]
+default = ["directory", "git", "max-performance"]
 
 # directory provides the ability to walk and analyze a filesystem directory
 directory = ["dep:ignore"]
@@ -23,11 +23,10 @@ git = ["dep:gix"]
 
 # TODO Rename to gix-*
 max-performance = ["dep:gix", "gix/max-performance"]
-max-performance-safe = ["dep:gix", "gix/max-performance-safe"]
 
 [dependencies]
 gengo-language = { path = "../gengo-language", version = "0.15" }
-gix = { version = ">=0.81, <=0.86", optional = true, default-features = false, features = [
+gix = { version = "0.91", optional = true, default-features = false, features = [
     "attributes",
     "index",
     "parallel",
