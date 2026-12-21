@@ -1,11 +1,9 @@
 use super::{FileSource, Overrides};
-use crate::{Error, ErrorKind};
 use gix::{
     Repository, ThreadSafeRepository,
     attrs::StateRef,
     attrs::search::Outcome as AttrOutcome,
     bstr::ByteSlice,
-    discover::Error as DiscoverError,
     index::{self, entry::Mode as EntryMode},
     worktree::{Stack as WTStack, stack::state::attributes::Source as AttrSource},
 };
@@ -21,13 +19,7 @@ struct Builder {
 
 impl Builder {
     fn new(path: impl AsRef<Path>, rev: &str) -> crate::Result<Self> {
-        let repository = match gix::discover(path) {
-            Ok(r) => r,
-            Err(DiscoverError::Discover(err)) => {
-                return Err(Box::new(Error::with_source(ErrorKind::NoRepository, err)));
-            }
-            Err(err) => return Err(err.into()),
-        };
+        let repository = gix::discover(path)?;
 
         let repository = repository.into_sync();
         let rev = rev.to_string();
@@ -108,7 +100,7 @@ impl<'repo> FileSource<'repo> for Git {
     ) -> crate::Result<Self::Filepath> {
         let path_storage = self.index_state.path_backing();
         let path = entry.path_in(path_storage);
-        let path = gix::path::try_from_bstr(path)?;
+        let path = gix::path::from_bstr(path)?;
         Ok(path)
     }
 
