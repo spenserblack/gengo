@@ -689,7 +689,7 @@ Objective-C:
   category: programming
   color: "#0BC0BC"
   heuristics:
-    - '^\s*(@(interface|class|protocol|property|end|synchronised|selector|implementation)\b|#import\s+.+\.h[">])'
+    - '^\s*(@(interface|class|protocol|property|end|synchronised|selector|implementation)\b|#import\s+(".+\.h"|<.+\.h>))'
   matchers:
     extensions:
       - h
