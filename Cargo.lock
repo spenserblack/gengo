@@ -462,7 +462,7 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
 name = "gengo"
-version = "0.15.2"
+version = "0.15.3"
 dependencies = [
  "criterion",
  "gengo-language",
@@ -480,7 +480,7 @@ dependencies = [
 
 [[package]]
 name = "gengo-bin"
-version = "0.15.2"
+version = "0.15.3"
 dependencies = [
  "chromaterm",
  "clap",
@@ -493,7 +493,7 @@ dependencies = [
 
 [[package]]
 name = "gengo-language"
-version = "0.15.2"
+version = "0.15.3"
 dependencies = [
  "glob",
  "indexmap",
@@ -1794,7 +1794,7 @@ dependencies = [
 
 [[package]]
 name = "samples-test"
-version = "0.15.2"
+version = "0.15.3"
 dependencies = [
  "gengo",
 ]
